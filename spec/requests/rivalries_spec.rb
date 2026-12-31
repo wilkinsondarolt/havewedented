@@ -67,7 +67,7 @@ RSpec.describe "Rivalries" do
       end
 
       it "says not yet" do
-        expect(page).to have_css("h1", text: "Not yet.").and have_no_css(".battles")
+        expect(page).to have_css("h1", text: "Not yet.").and have_no_css(".log")
       end
     end
 
@@ -83,11 +83,24 @@ RSpec.describe "Rivalries" do
 
       context "and never against each other" do
         it "says not yet and leaves the shields whole" do
-          expect(page).to have_css("h1", text: "Not yet.").and have_no_css(".dent, .battles")
+          expect(page).to have_css("h1", text: "Not yet.").and have_no_css(".dent, #battles")
         end
 
         it "counts the games they shared a team in" do
-          expect(page).to have_text("They shared a team in 2 games and won 1.")
+          expect(page).to have_link("They shared a team in 2 games and won 1.", href: "#together")
+        end
+
+        it "lists them with their date" do
+          expect(page).to have_css("#together .game", count: 2).and have_css("#together time", text: "11 Apr 2026")
+        end
+
+        it "marks both players as winners or losers" do
+          expect(page).to have_css("#together .corner", text: "Won", count: 2)
+            .and have_css("#together .corner", text: "Lost", count: 2)
+        end
+
+        it "doesn't repeat them as each other's allies" do
+          expect(page).to have_no_css(".corner__allies")
         end
       end
 
@@ -99,7 +112,7 @@ RSpec.describe "Rivalries" do
         end
 
         it "lists only the games against each other" do
-          expect(page).to have_css(".battle", count: 1).and have_css(".dent", count: 1)
+          expect(page).to have_css("#battles .game", count: 1).and have_css(".dent", count: 1)
         end
       end
 
