@@ -12,16 +12,14 @@ module Components
       def view_template
         section(class: "battles", aria: { labelledby: "battles-title" }) do
           h2(id: "battles-title") { t(".title") }
-          p(class: "battles__note") { note }
-          ol { rivalry.games.each { |game| Components::Rivalries::Battle(game:, rivalry:) } }
+          p(class: "battles__note") { note } if rivalry.truncated?
+          ol { rivalry.battles.each { |game| Components::Rivalries::Battle(game:, rivalry:) } }
         end
       end
 
       private
 
       def note
-        return t(".explanation") unless rivalry.truncated?
-
         t(".truncated", shown: rivalry.games.size, total: number_with_delimiter(rivalry.total_count))
       end
     end

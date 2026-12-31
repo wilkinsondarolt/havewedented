@@ -23,6 +23,7 @@ module Components
             p(class: "verdict__error", role: "alert") { error }
           else
             p { summary }
+            p { allied } if rivalry&.allied_games&.any?
           end
         end
       end
@@ -30,16 +31,31 @@ module Components
       private
 
       def answer
-        rivalry.total_count == 2 ? t(".met_twice") : t(".met", count: rivalry.total_count)
+        count = rivalry.battles.size
+        return t(".not_lately") if count.zero? && rivalry.truncated?
+        return t(".met_at_least", count:) if rivalry.truncated?
+
+        count == 2 ? t(".met_twice") : t(".met", count:)
       end
 
       def summary
         return t(".intro") unless rivalry
-        return t(".never", player: rivalry.player.name, opponent: rivalry.opponent.name) unless rivalry.met?
+        return never unless rivalry.met?
         return t(".tied", count: rivalry.score.first) if rivalry.tied?
 
         most, least = rivalry.score
         t(".leads", leader: rivalry.leader.name, most:, least:)
+      end
+
+      def never
+        names = { player: rivalry.player.name, opponent: rivalry.opponent.name }
+        return t(".never_lately", shown: rivalry.games.size, **names) if rivalry.truncated?
+
+        t(".never", **names)
+      end
+
+      def allied
+        t(".allied", count: rivalry.allied_games.size, wins: rivalry.allied_wins)
       end
     end
   end
