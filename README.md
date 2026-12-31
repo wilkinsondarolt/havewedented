@@ -1,39 +1,46 @@
-# README
+# Have we dented?
 
-A simple tool for checking if you two players ever matched in [Age of Empires 4](https://www.ageofempires.com/games/age-of-empires-iv/).
+Pick two [Age of Empires IV](https://www.ageofempires.com/games/age-of-empires-iv/) players and see every game they
+fought against each other. Each player carries a shield with their own coat of arms, and each loss leaves a dent in it.
 
-This tool is made possible due to the awesome work from people that maintain [Aoe4World](https://aoe4world.com/).
+The data comes from [AoE4 World](https://aoe4world.com/), and this tool only exists thanks to the people who maintain it.
 
-## Local setup
+## Stack
 
-**IMPORTANT** Make sure you have `ruby 3.3.0` installed.
+- Ruby 4.0 and Rails 8.1, with no database
+- Phlex views and components, Interactor actions
+- Turbo and Stimulus through import maps, Propshaft, plain CSS (no Node)
+- RSpec, Capybara and Cuprite
 
-Start by running the application's setup
+## Running it
 
-```shell
-bin\setup
+```sh
+bin/setup   # installs gems and turns on local caching, which keeps repeat requests off the AoE4 World API
+bin/dev     # http://localhost:3000
 ```
 
-This will
-- Install the Ruby dependencies;
-- Enable local caching
+## Checking it
 
-We want to cache the responses from AoEWorld to minimize the impact to it's API.
-
-### Running the application
-
-Run this command in your terminal
-
-```shell
-bin\dev
+```sh
+bundle exec rspec    # feature specs need Chrome
+bin/rubocop
+bin/brakeman
+bin/bundler-audit
 ```
 
-After the boot the app will can be accessed in http://localhost:3000
+## Where things go
 
-### Running the tests
+| Folder              | What it holds                                                                  |
+| ------------------- | ------------------------------------------------------------------------------ |
+| `app/actions/`      | Business logic, one Interactor per action. `*_flow.rb` chains several          |
+| `app/services/`     | Calls to AoE4 World. They always return an object from `app/responses/`        |
+| `app/responses/`    | What services and actions hand back: players, games, the rivalry               |
+| `app/dictionaries/` | Fixed lists of values: the heraldic tinctures and ordinaries                   |
+| `app/models/`       | Plain objects that draw the shields: `CoatOfArms`, `Battering`, `Dent`         |
+| `app/components/`   | Every piece of UI (Phlex)                                                      |
+| `app/views/`        | Pages only                                                                     |
+| `config/locales/`   | All the text, one file per top-level key                                       |
 
-Run this command in your terminal
+`docker compose up --build` runs the production image and needs `RAILS_MASTER_KEY` in your shell or in `.env`.
 
-```shell
-bundle exec rspec
-```
+The Grenze and Grenze Gotisch fonts are under the SIL Open Font License; the licenses are in `app/assets/fonts/`.

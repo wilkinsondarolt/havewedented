@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   web:
     build:
@@ -9,4 +8,4 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - RAILS_MASTER_KEY=c37edb614e627206c07e05fc9d5da8e2
+      - RAILS_MASTER_KEY=${RAILS_MASTER_KEY:?Set RAILS_MASTER_KEY in your shell or .env}

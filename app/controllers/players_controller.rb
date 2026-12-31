@@ -1,24 +1,9 @@
+# frozen_string_literal: true
+
 class PlayersController < ApplicationController
   def index
-    name = permitted_params[:name]
+    result = Players::Search.call(name: params[:name].to_s)
 
-    render json:search_players(name)
-  end
-
-  private
-
-  def permitted_params
-    params.permit(:name)
-  end
-
-  def search_players(name)
-    aoeworld_users = Aoeworld.instance.players(name)
-
-    aoeworld_users.map do |user|
-      {
-        id: user["profile_id"],
-        name: user['name']
-      }
-    end
+    render Components::Players::Options.new(players: result.players, error: result.error), layout: false
   end
 end

@@ -1,0 +1,11 @@
+en:
+  game_kinds:
+    custom: "Custom game"
+    qm_1v1: "Quick match 1v1"
+    qm_2v2: "Quick match 2v2"
+    qm_3v3: "Quick match 3v3"
+    qm_4v4: "Quick match 4v4"
+    rm_1v1: "Ranked 1v1"
+    rm_2v2: "Ranked 2v2"
+    rm_3v3: "Ranked 3v3"
+    rm_4v4: "Ranked 4v4"

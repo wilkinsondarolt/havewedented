@@ -1,0 +1,8 @@
+en:
+  views:
+    rivalries:
+      show:
+        title:
+          zero: "%{player} and %{opponent} haven't met"
+          one: "%{player} vs %{opponent}, 1 game"
+          other: "%{player} vs %{opponent}, %{count} games"

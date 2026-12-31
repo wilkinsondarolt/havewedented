@@ -1,0 +1,232 @@
+plugins:
+  - rubocop-performance
+  - rubocop-rails
+
+require:
+  - ./lib/rubocop/cop/havewedented.rb
+
+inherit_mode:
+  merge:
+    - Exclude
+
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "bin/**/*"
+    - "tmp/**/*"
+    - "vendor/**/*"
+
+Layout/CaseIndentation:
+  EnforcedStyle: end
+
+Layout/EndAlignment:
+  EnforcedStyleAlignWith: variable
+
+Layout/FirstArrayElementIndentation:
+  EnforcedStyle: consistent
+
+Layout/MultilineMethodCallIndentation:
+  EnforcedStyle: indented
+
+Layout/SpaceInsideArrayLiteralBrackets:
+  EnforcedStyle: space
+  EnforcedStyleForEmptyBrackets: no_space
+
+Layout/SpaceInsideBlockBraces:
+  EnforcedStyleForEmptyBraces: space
+
+Layout/SpaceInsideHashLiteralBraces:
+  EnforcedStyle: space
+  EnforcedStyleForEmptyBraces: no_space
+
+Lint/MissingSuper:
+  Exclude:
+    - "app/components/**/*"
+    - "app/views/**/*"
+
+Metrics/AbcSize:
+  Max: 30
+  Exclude:
+    - "app/components/**/*"
+    - "app/views/**/*"
+
+Metrics/BlockLength:
+  CountAsOne:
+    - array
+    - hash
+    - heredoc
+    - method_call
+  Exclude:
+    - "app/components/**/*"
+    - "app/views/**/*"
+    - "config/**/*"
+    - "lib/tasks/**/*"
+    - "spec/**/*"
+
+Metrics/ClassLength:
+  Max: 150
+  CountAsOne:
+    - array
+    - hash
+    - heredoc
+    - method_call
+  Exclude:
+    - "app/components/**/*"
+    - "app/views/**/*"
+
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - "app/components/**/*"
+    - "app/views/**/*"
+
+Metrics/MethodLength:
+  Max: 20
+  CountAsOne:
+    - array
+    - hash
+    - heredoc
+    - method_call
+  Exclude:
+    - "app/components/**/*"
+    - "app/views/**/*"
+
+Metrics/ModuleLength:
+  CountAsOne:
+    - array
+    - hash
+    - heredoc
+    - method_call
+
+Metrics/ParameterLists:
+  CountKeywordArgs: false
+
+Metrics/PerceivedComplexity:
+  Exclude:
+    - "app/components/**/*"
+    - "app/views/**/*"
+
+Naming/MethodParameterName:
+  AllowedNames:
+    - id
+    - x
+    - y
+
+Style/BlockDelimiters:
+  EnforcedStyle: braces_for_chaining
+
+Style/Documentation:
+  Enabled: false
+
+Style/FormatString:
+  EnforcedStyle: percent
+
+Style/HashSyntax:
+  EnforcedShorthandSyntax: either
+
+Style/OneClassPerFile:
+  Exclude:
+    - "config/initializers/**/*"
+
+Style/RedundantReturn:
+  AllowMultipleReturnValues: true
+
+Style/Semicolon:
+  AllowAsExpressionSeparator: true
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: double_quotes
+
+Style/SymbolArray:
+  EnforcedStyle: brackets
+
+Havewedented/NoComments:
+  Enabled: true
+  Include:
+    - "app/views/**/*.rb"
+    - "app/components/**/*.rb"
+    - "app/services/**/*.rb"
+    - "spec/**/*.rb"
+
+Havewedented/SpecNoHelperMethods:
+  Enabled: true
+  Include:
+    - "spec/**/*_spec.rb"
+
+Havewedented/SpecContextsOrExamples:
+  Enabled: true
+  Include:
+    - "spec/**/*_spec.rb"
+
+Havewedented/SpecItNoCondition:
+  Enabled: true
+  Include:
+    - "spec/**/*_spec.rb"
+
+Havewedented/SpecRenderWithoutParens:
+  Enabled: true
+  Include:
+    - "spec/components/**/*_spec.rb"
+    - "spec/views/**/*_spec.rb"
+
+Havewedented/RedirectSeeOther:
+  Enabled: true
+  Include:
+    - "app/controllers/**/*.rb"
+
+Havewedented/ActionNoInlineActionCalls:
+  Enabled: true
+  Include:
+    - "app/actions/**/*.rb"
+
+Havewedented/ResponseNestedObjectOwnFile:
+  Enabled: true
+  Include:
+    - "app/responses/**/*.rb"
+
+Havewedented/ServiceReturnsResponse:
+  Enabled: true
+  Include:
+    - "app/services/**/*.rb"
+
+Havewedented/NoRenderMethods:
+  Enabled: true
+  Include:
+    - "app/components/**/*.rb"
+    - "app/views/**/*.rb"
+
+Havewedented/PageMarkupInTemplate:
+  Enabled: true
+  Include:
+    - "app/views/**/*.rb"
+
+Havewedented/ComponentNoQueries:
+  Enabled: true
+  Include:
+    - "app/components/**/*.rb"
+    - "app/views/**/*.rb"
+
+Havewedented/NoTurboOptOut:
+  Enabled: true
+  Include:
+    - "app/views/**/*.rb"
+    - "app/components/**/*.rb"
+    - "app/controllers/**/*.rb"
+
+Havewedented/ActionYardHeader:
+  Enabled: true
+  Include:
+    - "app/actions/**/*.rb"
+
+Havewedented/NoHardcodedText:
+  Enabled: true
+  Include:
+    - "app/views/**/*.rb"
+    - "app/components/**/*.rb"
+    - "app/actions/**/*.rb"
+    - "app/services/**/*.rb"
+    - "app/controllers/**/*.rb"
+    - "app/responses/**/*.rb"
