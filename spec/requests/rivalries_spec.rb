@@ -60,6 +60,17 @@ RSpec.describe "Rivalries" do
       end
     end
 
+    context "when they fought as many games as the list shows" do
+      before do
+        stub_games(1, 2, Array.new(10) { |id| game_data(id, winner: 1, loser: 2) })
+        get "/rivalry", params: { player: 1, opponent: 2 }
+      end
+
+      it "lists them all without a button for more" do
+        expect(page).to have_css("#battles .game:not([hidden])", count: 10).and have_no_css(".log__more")
+      end
+    end
+
     context "when the players never met" do
       before do
         stub_games(1, 2, [])
@@ -94,13 +105,14 @@ RSpec.describe "Rivalries" do
           expect(page).to have_css("#together .game", count: 2).and have_css("#together time", text: "11 Apr 2026")
         end
 
-        it "marks both players as winners or losers" do
-          expect(page).to have_css("#together .corner", text: "Won", count: 2)
-            .and have_css("#together .corner", text: "Lost", count: 2)
+        it "puts both players on the same side, against the other team" do
+          expect(page).to have_css("#together .team--shared li", text: "Teammate", count: 4)
+            .and have_css("#together .team--rivals li", text: "Foe Rus", count: 2)
         end
 
-        it "doesn't repeat them as each other's allies" do
-          expect(page).to have_no_css(".corner__allies")
+        it "marks the team that won each game" do
+          expect(page).to have_css(".team--shared.team--won", text: "Won", count: 1)
+            .and have_css(".team--rivals.team--won", text: "Won", count: 1)
         end
       end
 

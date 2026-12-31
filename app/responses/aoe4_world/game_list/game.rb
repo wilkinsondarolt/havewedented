@@ -27,6 +27,10 @@ module Aoe4World
         team_of(player).to_a.reject { |member| member.profile_id == player.profile_id }
       end
 
+      def rivals_of(player)
+        teams.reject { |team| team.equal?(team_of(player)) }.flatten
+      end
+
       def won_by?(player)
         contestant(player)&.result == "win"
       end

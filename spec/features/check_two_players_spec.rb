@@ -45,6 +45,18 @@ RSpec.describe "Check two players" do
     end
   end
 
+  context "when they fought more games than the list shows" do
+    before { stub_games(1, 2, Array.new(12) { |id| game_data(id, winner: 1, loser: 2) }) }
+
+    it "shows the latest ones and the rest on request" do
+      visit "/rivalry?player=1&opponent=2"
+      expect(page).to have_css("#battles .game", count: 10)
+      click_button "Show 2 more games"
+
+      expect(page).to have_css("#battles .game", count: 12).and have_no_button("Show 2 more games")
+    end
+  end
+
   context "when a name is typed but not picked" do
     it "stays on the form" do
       fill_in "You", with: "beasty"
