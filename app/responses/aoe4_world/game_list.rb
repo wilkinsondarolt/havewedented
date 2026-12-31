@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Aoe4World
-  # The games two players fought on opposite sides, newest first. `total_count` can be larger than
-  # `games.size`, because only the latest pages are read.
+  # The games two players were both in, as opponents or as teammates, newest first.
+  # `total_count` can be larger than `games.size`, because only the latest pages are read.
   class GameList
     attr_reader :replies
 

@@ -71,6 +71,47 @@ RSpec.describe "Rivalries" do
       end
     end
 
+    context "when they played on the same team" do
+      before do
+        stub_games(1, 2, games, total_count:)
+        get "/rivalry", params: { player: 1, opponent: 2 }
+      end
+
+      let(:allied) { [ allied_game_data(20, 1, 2), allied_game_data(21, 1, 2, result: "loss") ] }
+      let(:games) { allied }
+      let(:total_count) { games.size }
+
+      context "and never against each other" do
+        it "says not yet and leaves the shields whole" do
+          expect(page).to have_css("h1", text: "Not yet.").and have_no_css(".dent, .battles")
+        end
+
+        it "counts the games they shared a team in" do
+          expect(page).to have_text("They shared a team in 2 games and won 1.")
+        end
+      end
+
+      context "and also against each other" do
+        let(:games) { [ *allied, game_data(10, winner: 1, loser: 2) ] }
+
+        it "scores only the games against each other" do
+          expect(page).to have_css("h1", text: "Yes, once.").and have_text("Beasty leads 1 to 0.")
+        end
+
+        it "lists only the games against each other" do
+          expect(page).to have_css(".battle", count: 1).and have_css(".dent", count: 1)
+        end
+      end
+
+      context "and there are more games than it reads" do
+        let(:total_count) { 600 }
+
+        it "doesn't claim they never met" do
+          expect(page).to have_css("h1", text: "Not lately.")
+        end
+      end
+    end
+
     context "when AoE4 World is down" do
       before do
         stub_request(:get, /aoe4world/).to_return(status: 500)

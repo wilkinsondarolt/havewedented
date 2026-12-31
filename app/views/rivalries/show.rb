@@ -28,7 +28,7 @@ module Views
       def title
         return t("app.name") unless rivalry
 
-        t(".title", player: player.name, opponent: opponent.name, count: rivalry.total_count)
+        t(".title", player: player.name, opponent: opponent.name, count: rivalry.battles.size)
       end
     end
   end

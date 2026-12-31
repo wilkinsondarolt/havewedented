@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# Reads the games two players fought against each other. Does nothing until both sides are chosen. Fails when
-# AoE4 World doesn't answer.
+# Reads the games two players were both in, against each other or on the same team. Does nothing until both
+# sides are chosen. Fails when AoE4 World doesn't answer.
 #
 # @!attribute [r] player
 #   @return [Aoe4World::Player, nil] one side
@@ -11,7 +11,7 @@
 # @example
 #   result = Rivalries::TallyGames.call(player:, opponent:)
 #   result.success? #=> true
-#   result.rivalry.games.size #=> 5
+#   result.rivalry.battles.size #=> 5
 module Rivalries
   class TallyGames
     include ApplicationInteractor

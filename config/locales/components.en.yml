@@ -15,9 +15,8 @@ en:
         player: "You"
         submit: "Check"
       battles:
-        explanation: "The winner's side is filled in. Open a map name for the full game."
         title: "Every battle"
-        truncated: "Showing the latest %{shown} of %{total} games. The score counts only these."
+        truncated: "Only the latest %{shown} of the %{total} games they were both in are counted."
       corner:
         allies: "with %{names}"
         won: "Won"
@@ -29,14 +28,22 @@ en:
           one: "1 win"
           other: "%{count} wins"
       verdict:
+        allied:
+          one: "They shared a team in 1 game and won %{wins}."
+          other: "They shared a team in %{count} games and won %{wins}."
         intro: "Pick two Age of Empires IV players to see every game they fought. Each loss leaves a dent in the shield."
         leads: "%{leader} leads %{most} to %{least}."
         met:
           zero: "Not yet."
           one: "Yes, once."
           other: "Yes, %{count} times."
+        met_at_least:
+          one: "Yes, at least once."
+          other: "Yes, at least %{count} times."
         met_twice: "Yes, twice."
         never: "AoE4 World has no games with %{player} and %{opponent} on opposite sides."
+        never_lately: "%{player} and %{opponent} were on the same team in all of their latest %{shown} games."
+        not_lately: "Not lately."
         tied: "All square at %{count} each."
     shield:
       blank: "Blank shield"

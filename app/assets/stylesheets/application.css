@@ -104,6 +104,8 @@ h1, h2, p, ol { margin: 0; padding: 0; }
   text-wrap: balance;
 }
 
+.verdict p + p { margin-top: 0.25rem; }
+
 .verdict .verdict__error {
   width: fit-content;
   padding: 0.5rem 1rem;
@@ -251,9 +253,9 @@ h1, h2, p, ol { margin: 0; padding: 0; }
   text-align: center;
 }
 
-.battles__note { margin: 0.75rem 0 2rem; text-align: center; }
+.battles__note { margin-top: 0.75rem; text-align: center; }
 
-.battles ol { display: grid; gap: 0.375rem; list-style: none; }
+.battles ol { display: grid; gap: 0.375rem; margin-top: 2rem; list-style: none; }
 
 .battle {
   position: relative;

@@ -17,6 +17,15 @@ module Aoe4WorldHelper
     }
   end
 
+  def allied_game_data(id, *teammates, result: "win")
+    team = teammates.map do |profile_id|
+      { player: { profile_id:, name: "Teammate", result:, civilization: "english" } }
+    end
+    foe = { player: { profile_id: 99, name: "Foe", result: result == "win" ? "loss" : "win", civilization: "rus" } }
+
+    game_data(id, winner: nil, loser: nil, kind: "rm_2v2", teams: [ team, [ foe ] ])
+  end
+
   def stub_player(id, name)
     stub_request(:get, "#{API}players/#{id}").to_return(body: player_data(id, name).to_json)
   end

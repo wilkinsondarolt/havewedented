@@ -14,9 +14,17 @@ module Aoe4World
         teams.flatten.find { |contestant| contestant.profile_id == player.profile_id }
       end
 
+      def team_of(player)
+        teams.find { |members| members.any? { |member| member.profile_id == player.profile_id } }
+      end
+
+      def opposed?(player, opponent)
+        sides = [ team_of(player), team_of(opponent) ]
+        sides.all? && !sides.first.equal?(sides.last)
+      end
+
       def allies_of(player)
-        team = teams.find { |members| members.any? { |member| member.profile_id == player.profile_id } }
-        team.to_a.reject { |member| member.profile_id == player.profile_id }
+        team_of(player).to_a.reject { |member| member.profile_id == player.profile_id }
       end
 
       def won_by?(player)

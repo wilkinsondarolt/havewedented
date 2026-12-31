@@ -1,17 +1,30 @@
 # frozen_string_literal: true
 
-# The games `player` and `opponent` fought against each other, and who won them.
+# The games `player` and `opponent` were both in. Only `battles`, the ones on opposite sides, count towards the
+# score; the ones they played on the same team are `allied_games`.
 Rivalry = Data.define(:player, :opponent, :games, :total_count) do
+  def battles
+    games.select { |game| game.opposed?(player, opponent) }
+  end
+
+  def allied_games
+    games - battles
+  end
+
   def met?
-    games.any?
+    battles.any?
   end
 
   def wins_of(player)
-    games.count { |game| game.won_by?(player) }
+    battles.count { |game| game.won_by?(player) }
   end
 
   def losses_of(player)
-    games.select { |game| game.lost_by?(player) }
+    battles.select { |game| game.lost_by?(player) }
+  end
+
+  def allied_wins
+    allied_games.count { |game| game.won_by?(player) }
   end
 
   def leader
