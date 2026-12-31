@@ -17,8 +17,11 @@ en:
         submitting: "Checking…"
       corner:
         allies: "with %{names}"
-        lost: "Lost"
         won: "Won"
+      game_log:
+        more:
+          one: "Show 1 more game"
+          other: "Show %{count} more games"
       game_logs:
         battles: "Every battle"
         together: "On the same team"
@@ -30,6 +33,8 @@ en:
         wins:
           one: "1 win"
           other: "%{count} wins"
+      team:
+        won: "Won"
       verdict:
         allied:
           one: "They shared a team in 1 game and won %{wins}."

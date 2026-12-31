@@ -3,23 +3,35 @@
 module Components
   module Rivalries
     class GameRow < Components::Base
-      attr_reader :game, :rivalry
+      attr_reader :game, :rivalry, :folded
 
-      def initialize(game:, rivalry:)
+      def initialize(game:, rivalry:, folded: false)
         @game = game
         @rivalry = rivalry
+        @folded = folded
       end
 
       def view_template
-        li(class: "game") do
-          Components::Rivalries::Corner(game:, player: rivalry.player, other: rivalry.opponent, side: "player")
-          div(class: "game__ground") do
-            a(href: aoe4_world_game_url(rivalry.player, game)) { game.map }
-            span { kind_label(game.kind) }
-            time(datetime: game.started_at.iso8601) { l(game.started_at.to_date, format: :long) }
+        li(class: "game", hidden: folded, data: { game_log_target: ("folded" if folded) }) do
+          if game.opposed?(player, opponent)
+            Components::Rivalries::Corner(game:, player:, side: "player")
+            Components::Rivalries::GameGround(game:, player:)
+            Components::Rivalries::Corner(game:, player: opponent, side: "opponent")
+          else
+            Components::Rivalries::Team(members: shared_team, side: "shared")
+            Components::Rivalries::GameGround(game:, player:)
+            Components::Rivalries::Team(members: game.rivals_of(player), side: "rivals")
           end
-          Components::Rivalries::Corner(game:, player: rivalry.opponent, other: rivalry.player, side: "opponent")
         end
+      end
+
+      private
+
+      delegate :player, :opponent, to: :rivalry
+
+      def shared_team
+        pair = [ game.contestant(player), game.contestant(opponent) ].compact
+        pair + (game.team_of(player).to_a - pair)
       end
     end
   end
