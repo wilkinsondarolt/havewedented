@@ -1,0 +1,46 @@
+en:
+  components:
+    credits:
+      data: "A fan project. All the game data comes from"
+      source: "AoE4 World"
+    players:
+      option:
+        last_seen: "last seen %{date}"
+        rating: "%{rating} rating"
+      options:
+        nobody: "Nobody by that name. Check the spelling."
+    rivalries:
+      arena:
+        opponent: "Them"
+        player: "You"
+        submit: "Check"
+      battles:
+        explanation: "The winner's side is filled in. Open a map name for the full game."
+        title: "Every battle"
+        truncated: "Showing the latest %{shown} of %{total} games. The score counts only these."
+      corner:
+        allies: "with %{names}"
+        won: "Won"
+      side:
+        options: "Players"
+        pick_from_list: "Pick a player from the list."
+        placeholder: "Player name"
+        wins:
+          one: "1 win"
+          other: "%{count} wins"
+      verdict:
+        intro: "Pick two Age of Empires IV players to see every game they fought. Each loss leaves a dent in the shield."
+        leads: "%{leader} leads %{most} to %{least}."
+        met:
+          zero: "Not yet."
+          one: "Yes, once."
+          other: "Yes, %{count} times."
+        met_twice: "Yes, twice."
+        never: "AoE4 World has no games with %{player} and %{opponent} on opposite sides."
+        tied: "All square at %{count} each."
+    shield:
+      blank: "Blank shield"
+      label:
+        zero: "%{name}'s shield, no dents"
+        one: "%{name}'s shield, 1 dent"
+        other: "%{name}'s shield, %{count} dents"

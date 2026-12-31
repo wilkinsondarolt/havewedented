@@ -1,0 +1,103 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Rivalries" do
+  let(:page) { Capybara::Node::Simple.new(response.body) }
+
+  before do
+    stub_player(1, "Beasty")
+    stub_player(2, "<b>Marine</b>")
+  end
+
+  describe "GET /rivalry" do
+    context "when the players met" do
+      before do
+        stub_games(1, 2, games)
+        get "/rivalry", params: { player: 1, opponent: 2 }
+      end
+
+      context "and one of them leads" do
+        let(:games) { [ game_data(10, winner: 1, loser: 2) ] }
+
+        it "says who leads" do
+          expect(page).to have_css("h1", text: "Yes, once.").and have_text("Beasty leads 1 to 0.")
+        end
+
+        it "links to the game" do
+          expect(page).to have_link("High View", href: "https://aoe4world.com/players/1/games/10")
+        end
+
+        it "names the civilizations" do
+          expect(page).to have_css(".corner--won", text: "English").and have_text("Jeanne d'Arc")
+        end
+
+        it "escapes player names" do
+          expect(response.body).not_to include("<b>Marine</b>")
+        end
+      end
+
+      context "and they won as many games each" do
+        let(:games) { [ game_data(10, winner: 1, loser: 2), game_data(11, winner: 2, loser: 1) ] }
+
+        it "says they are even" do
+          expect(page).to have_css("h1", text: "Yes, twice.").and have_text("All square at 1 each.")
+        end
+      end
+
+      context "and they had allies" do
+        let(:games) do
+          [ game_data(10, winner: 1, loser: 2, kind: "rm_2v2", teams: [
+            [ { player: { profile_id: 1, name: "Beasty", result: "win", civilization: "english" } },
+              { player: { profile_id: 3, name: "Hendrikson", result: "win", civilization: "rus" } } ],
+            [ { player: { profile_id: 2, name: "Marine", result: "loss", civilization: "french" } } ]
+          ]) ]
+        end
+
+        it "names them" do
+          expect(page).to have_css(".corner--player", text: "with Hendrikson")
+        end
+      end
+    end
+
+    context "when the players never met" do
+      before do
+        stub_games(1, 2, [])
+        get "/rivalry", params: { player: 1, opponent: 2 }
+      end
+
+      it "says not yet" do
+        expect(page).to have_css("h1", text: "Not yet.").and have_no_css(".battles")
+      end
+    end
+
+    context "when AoE4 World is down" do
+      before do
+        stub_request(:get, /aoe4world/).to_return(status: 500)
+        get "/rivalry", params: { player: 1, opponent: 2 }
+      end
+
+      it "says so" do
+        expect(page).to have_css("[role=alert]", text: "AoE4 World isn't answering.")
+      end
+    end
+  end
+
+  describe "GET /search" do
+    context "when it is an old link with both players" do
+      it "redirects to the rivalry" do
+        get "/search", params: { search: { player: 1, opponent: 2 } }
+
+        expect(response).to redirect_to("/rivalry?opponent=2&player=1")
+      end
+    end
+
+    context "when it has no players" do
+      it "redirects to the empty form" do
+        get "/search"
+
+        expect(response).to redirect_to("/rivalry")
+      end
+    end
+  end
+end

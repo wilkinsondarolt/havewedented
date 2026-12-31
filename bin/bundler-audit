@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../config/boot"
+require "bundler/audit/cli"
+
+ARGV.replace(%w[check --update]) if ARGV.empty?
+Bundler::Audit::CLI.start

@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
-    <title>Have we dented?</title>
+    <title><%= content_for(:title) || t("app.name") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <%= csrf_meta_tags %>
+    <meta name="description" content="<%= t("app.description") %>">
+    <meta name="theme-color" content="#1b48ad">
+    <meta property="og:title" content="<%= content_for(:title) || t("app.name") %>">
+    <meta property="og:description" content="<%= t("app.description") %>">
     <%= csp_meta_tag %>
-
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="preload" as="font" type="font/woff2" href="<%= asset_path("grenze-gotisch-latin.woff2") %>" crossorigin>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    <%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css", "data-turbo-track": "reload" %>
-
     <%= javascript_importmap_tags %>
   </head>
   <body>
-    <div>
-      <h1 class="title is-size-1 has-text-centered">Have we dented?</h1>
-    </div>
     <%= yield %>
   </body>
 </html>

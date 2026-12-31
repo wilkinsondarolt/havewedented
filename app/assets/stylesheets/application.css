@@ -1,0 +1,332 @@
+@font-face {
+  font-family: "Grenze Gotisch";
+  src: url("/grenze-gotisch-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Grenze Gotisch";
+  src: url("/grenze-gotisch-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Grenze";
+  src: url("/grenze-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Grenze";
+  src: url("/grenze-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+:root {
+  --azure: #1b48ad;
+  --gules: #b3202e;
+  --or: #ffc531;
+  --argent: #f3f6fa;
+  --ink: #1c1524;
+  --merlon: clamp(1.5rem, 4vw, 3.25rem);
+  --display: "Grenze Gotisch", "Grenze", serif;
+  --text: "Grenze", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--or);
+  color: var(--ink);
+  font: 450 1.1875rem/1.4 var(--text);
+}
+
+h1, h2, p, ol { margin: 0; padding: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The page is a coat of arms, party per pale embattled: blue, red, and a battlement between them. */
+.arena {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  min-height: calc(100svh - 4rem);
+  padding: clamp(1.5rem, 4vh, 3rem) 0 clamp(2rem, 5vh, 4rem);
+  overflow-x: clip;
+  color: var(--argent);
+  background: linear-gradient(to right, var(--azure) 50%, var(--gules) 50%);
+}
+
+.arena::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(50% - var(--merlon) / 2);
+  width: var(--merlon);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--azure) 0 calc(var(--merlon) * 1.3),
+    var(--gules) calc(var(--merlon) * 1.3) calc(var(--merlon) * 2.6)
+  );
+}
+
+.arena > * { position: relative; }
+
+.verdict {
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.verdict h1 {
+  color: var(--or);
+  font: 800 clamp(3.75rem, 12.5vw, 11rem)/0.82 var(--display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.verdict p {
+  max-width: 34rem;
+  margin: 1.25rem auto 0;
+  font-size: clamp(1.1875rem, 1.8vw, 1.5rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.verdict .verdict__error {
+  width: fit-content;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+}
+
+.verdict__question {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--argent);
+  font: 600 1.75rem/1 var(--display);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.arena__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 1.5rem;
+}
+
+.arena__submit {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 0.1em 1.1em 0.25em;
+  border: 4px solid var(--ink);
+  background: var(--or);
+  color: var(--ink);
+  font: 800 clamp(2rem, 3.4vw, 2.75rem)/1.1 var(--display);
+  cursor: pointer;
+}
+
+.arena__submit:hover { background: var(--argent); }
+.arena__submit:active { transform: translateY(3px); }
+
+.arena :focus-visible { outline-color: var(--or); }
+.arena__submit:focus-visible { outline-color: var(--argent); }
+
+.side {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+  padding-inline: clamp(0.75rem, 4vw, 4rem);
+}
+
+.side--player { padding-right: calc(var(--merlon) / 2 + clamp(0.5rem, 3vw, 3rem)); }
+.side--opponent { padding-left: calc(var(--merlon) / 2 + clamp(0.5rem, 3vw, 3rem)); }
+
+.side__shield { width: min(100%, 15rem, 34svh); }
+
+.side__field {
+  position: relative;
+  width: min(100%, 22rem);
+}
+
+.side__field label {
+  display: block;
+  font: 700 1.625rem/1.1 var(--display);
+}
+
+.side__field input[type="text"] {
+  width: 100%;
+  padding: 0.35rem 0.75rem 0.45rem;
+  border: 4px solid var(--ink);
+  border-radius: 0;
+  background: var(--argent);
+  color: var(--ink);
+  font: 600 1.375rem/1.3 var(--text);
+  text-overflow: ellipsis;
+}
+
+.side__field input::placeholder { color: #635b6c; opacity: 1; }
+
+.side__score {
+  color: var(--or);
+  font: 700 clamp(1.75rem, 4vw, 3rem)/1 var(--display);
+}
+
+.shield {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shield-outline { position: absolute; }
+
+.shield__rim {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+
+.shield--blank .shield__rim {
+  fill: rgb(28 21 36 / 0.28);
+  stroke-dasharray: 15 11;
+}
+
+.dent__edge { fill: #fff; }
+.dent__crater { fill: var(--ink); }
+.dent__floor { fill: #56495f; }
+
+.options {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% - 4px);
+  width: max(100%, min(21rem, 86vw));
+  max-height: 22rem;
+  overflow-y: auto;
+  border: 4px solid var(--ink);
+  background: var(--argent);
+  color: var(--ink);
+}
+
+.side--player .options { left: 0; }
+.side--opponent .options { right: 0; }
+
+.options__empty { padding: 0.75rem 1rem; }
+
+.option {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+}
+
+.option .shield { grid-row: span 2; }
+.option .shield:has(+ .option__name:last-child) { grid-row: auto; }
+.option__name { overflow: hidden; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.option__detail { font-size: 1rem; line-height: 1.2; }
+.option:hover, .option[aria-selected="true"] { background: var(--or); }
+
+.battles {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(0.75rem, 3vw, 2rem);
+}
+
+.battles h2 {
+  font: 800 clamp(2.75rem, 6vw, 4.5rem)/0.9 var(--display);
+  text-align: center;
+}
+
+.battles__note { margin: 0.75rem 0 2rem; text-align: center; }
+
+.battles ol { display: grid; gap: 0.375rem; list-style: none; }
+
+.battle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(8rem, 15rem) 1fr;
+  align-items: stretch;
+}
+
+.battle__ground {
+  display: grid;
+  align-content: center;
+  padding: 0.6rem 0.75rem;
+  background: var(--argent);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.battle__ground a {
+  color: inherit;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  text-underline-offset: 0.15em;
+}
+
+.battle__ground a::after { content: ""; position: absolute; inset: 0; }
+.battle:hover .battle__ground { background: #fff; }
+
+.corner {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: 0.6rem clamp(0.6rem, 2vw, 1.25rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.corner--player { text-align: right; }
+.corner--won { color: var(--argent); }
+.corner--player.corner--won { background: var(--azure); }
+.corner--opponent.corner--won { background: var(--gules); }
+.corner__civilization { font: 600 clamp(1.25rem, 2.6vw, 1.75rem)/1.05 var(--display); }
+.corner__allies { font-size: 1rem; }
+
+.credits { padding: 1.125rem 1rem; text-align: center; }
+.credits a { color: inherit; font-weight: 700; }
+
+/* One moment of motion: the shields meet, then the dents land. */
+@media (prefers-reduced-motion: no-preference) {
+  .arena--fought .side--player .side__shield { animation: clash 0.5s cubic-bezier(0.5, 0, 0.9, 0.4) both; --from: -30%; }
+  .arena--fought .side--opponent .side__shield { animation: clash 0.5s cubic-bezier(0.5, 0, 0.9, 0.4) both; --from: 30%; }
+
+  .arena--fought .dent {
+    animation: land 0.18s ease-out both;
+    animation-delay: calc(0.42s + min(var(--order) * 0.06s, 1.2s));
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+@keyframes clash {
+  0% { transform: translateX(var(--from)); }
+  78% { transform: translateX(calc(var(--from) * -0.32)); }
+  100% { transform: none; }
+}
+
+@keyframes land {
+  from { opacity: 0; transform: scale(1.9); }
+}
+
+@media (max-width: 40rem) {
+  .battle { grid-template-columns: 1fr 7.25rem 1fr; }
+  .battle__ground { padding-inline: 0.4rem; font-size: 0.9375rem; }
+  .battle__ground a { font-size: 1.125rem; }
+  .side__field input[type="text"] { padding-inline: 0.5rem; font-size: 1.1875rem; }
+}

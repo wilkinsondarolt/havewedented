@@ -1,14 +1,16 @@
-Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+# frozen_string_literal: true
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
-  resources :players, only: [:index]
-  resources :games, only: [:index]
-  resources :search, only: [:index]
+  resources :players, only: [ :index ]
+  resource :rivalry, only: [ :show ]
 
-  # Defines the root path route ("/")
-  root 'search#index'
+  get "search", to: redirect { |_params, request|
+    sides = request.query_parameters["search"]
+    query = sides.is_a?(Hash) ? sides.slice("player", "opponent").to_query : ""
+    [ "/rivalry", query.presence ].compact.join("?")
+  }
+
+  root "rivalries#show"
 end

@@ -1,0 +1,12 @@
+en:
+  actions:
+    players:
+      search:
+        unavailable: "AoE4 World isn't answering. Try again in a minute."
+    rivalries:
+      find_players:
+        not_found: "AoE4 World doesn't know one of these players. Search for them by name."
+        same_player: "Both sides are the same player. Pick someone else for one of them."
+        unavailable: "AoE4 World isn't answering. Try again in a minute."
+      tally_games:
+        unavailable: "AoE4 World isn't answering. Try again in a minute."
