@@ -18,7 +18,7 @@ module Views
         Components::ShieldOutline()
         main do
           Components::Rivalries::Arena(player:, opponent:, rivalry:, error:)
-          Components::Rivalries::Battles(rivalry:) if rivalry&.met?
+          Components::Rivalries::GameLogs(rivalry:) if rivalry&.games&.any?
         end
         Components::Credits()
       end

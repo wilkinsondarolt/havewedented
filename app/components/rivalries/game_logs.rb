@@ -2,7 +2,7 @@
 
 module Components
   module Rivalries
-    class Battles < Components::Base
+    class GameLogs < Components::Base
       attr_reader :rivalry
 
       def initialize(rivalry:)
@@ -10,10 +10,10 @@ module Components
       end
 
       def view_template
-        section(class: "battles", aria: { labelledby: "battles-title" }) do
-          h2(id: "battles-title") { t(".title") }
-          p(class: "battles__note") { note } if rivalry.truncated?
-          ol { rivalry.battles.each { |game| Components::Rivalries::Battle(game:, rivalry:) } }
+        div(class: "logs") do
+          p(class: "logs__note") { note } if rivalry.truncated?
+          Components::Rivalries::GameLog(id: "battles", title: t(".battles"), games: rivalry.battles, rivalry:)
+          Components::Rivalries::GameLog(id: "together", title: t(".together"), games: rivalry.allied_games, rivalry:)
         end
       end
 

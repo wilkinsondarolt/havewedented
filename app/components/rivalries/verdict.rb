@@ -23,7 +23,7 @@ module Components
             p(class: "verdict__error", role: "alert") { error }
           else
             p { summary }
-            p { allied } if rivalry&.allied_games&.any?
+            p { a(href: "#together") { allied } } if rivalry&.allied_games&.any?
           end
         end
       end

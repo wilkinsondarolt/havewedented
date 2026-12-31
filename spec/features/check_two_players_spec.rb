@@ -25,6 +25,26 @@ RSpec.describe "Check two players" do
     end
   end
 
+  context "when AoE4 World takes a while" do
+    before do
+      stub_request(:get, "#{Aoe4WorldHelper::API}players/2").to_return do
+        sleep 1
+        { body: player_data(2, "MarineLorD").to_json }
+      end
+    end
+
+    it "shows that it is checking" do
+      fill_in "You", with: "beasty"
+      find("[role=option]", text: "Beasty").click
+      fill_in "Them", with: "marine"
+      find("[role=option]", text: "MarineLorD").click
+      click_button "Check"
+
+      expect(page).to have_button("Checking…", disabled: true).and have_css("form[aria-busy=true]")
+      expect(page).to have_css("h1", text: "Yes, once.")
+    end
+  end
+
   context "when a name is typed but not picked" do
     it "stays on the form" do
       fill_in "You", with: "beasty"
